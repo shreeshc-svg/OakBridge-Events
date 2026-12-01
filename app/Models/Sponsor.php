@@ -8,7 +8,7 @@ class Sponsor extends Model
 {
     protected $guarded = [];
 
-    protected $casts = ['is_active' => 'boolean'];
+    protected $casts = ['is_active' => 'boolean', 'logo_scale' => 'integer'];
 
     public function group()
     {

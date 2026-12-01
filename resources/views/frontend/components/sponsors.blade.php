@@ -26,7 +26,7 @@
                     @php
                         // spread logos evenly over rows (e.g. 6 -> 3 + 3, 7 -> 4 + 3) instead of leaving one on its own
                         $logoCount = $group->activeSponsors->count();
-                        $maxPerRow = ['large' => 3, 'medium' => 4, 'small' => 5][$group->logo_size] ?? 5;
+                        $maxPerRow = 3; // every card is the same size
                         $perRow = (int) ceil($logoCount / max(1, (int) ceil($logoCount / $maxPerRow)));
                     @endphp
                     <div class="ob-tier ob-tier--{{ $group->logo_size }}" style="--per-row: {{ $perRow }}" @if ($group->slug) id="{{ $group->slug }}" @endif>
@@ -38,7 +38,8 @@
                                 @else
                                     <div class="ob-logo" title="{{ $sponsor->name }}">
                                 @endif
-                                    <img src="{{ \App\Support\Uploads::url($sponsor->logo) }}" alt="{{ $sponsor->name }}" loading="lazy">
+                                    <img src="{{ \App\Support\Uploads::url($sponsor->logo) }}" alt="{{ $sponsor->name }}" loading="lazy"
+                                        @if ((int) ($sponsor->logo_scale ?? 100) !== 100) style="--zoom: {{ $sponsor->logo_scale / 100 }}" @endif>
                                 @if ($sponsor->url)
                                     </a>
                                 @else
