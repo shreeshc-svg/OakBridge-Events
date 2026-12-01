@@ -10,11 +10,14 @@ class SponsorGroup extends Model
 
     protected $casts = ['is_active' => 'boolean'];
 
-    /** Bootstrap column classes for each logo size. */
+    /**
+     * Logo cards are one size everywhere; this only decides whether the group starts its
+     * own row ('large') or may sit beside the next group. 'medium' is kept for old rows.
+     */
     public const SIZES = [
-        'large'  => ['label' => 'Large – own row', 'class' => 'col-lg-7 col-md-6 col-sm-12'],
-        'medium' => ['label' => 'Medium', 'class' => 'col-lg-5 col-md-6 col-sm-12'],
-        'small'  => ['label' => 'Small', 'class' => 'col-lg-4 col-md-6 col-sm-12'],
+        'large'  => ['label' => 'Own row', 'class' => 'col-lg-7 col-md-6 col-sm-12'],
+        'small'  => ['label' => 'Can share a row', 'class' => 'col-lg-4 col-md-6 col-sm-12'],
+        'medium' => ['label' => 'Can share a row', 'class' => 'col-lg-5 col-md-6 col-sm-12', 'hidden' => true],
     ];
 
     public function sponsors()

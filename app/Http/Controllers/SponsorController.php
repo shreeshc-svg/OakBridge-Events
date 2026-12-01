@@ -104,8 +104,10 @@ class SponsorController extends Controller
             'name' => 'nullable|string|max:150',
             'url' => 'nullable|url|max:500',
             'logo' => 'nullable|' . self::LOGO_RULES,
+            'logo_scale' => 'nullable|integer|min:50|max:250',
         ]);
         $data['is_active'] = $request->boolean('is_active');
+        $data['logo_scale'] = (int) ($data['logo_scale'] ?? 100);
 
         if ($request->hasFile('logo')) {
             Uploads::delete($sponsor->logo);

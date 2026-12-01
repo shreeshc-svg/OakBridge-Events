@@ -232,19 +232,10 @@
 }
 
 .ob-tier {
-    --card-w: 200px;
-    --card-h: 104px;
-    --gap: 16px;
-}
-
-.ob-tier--medium {
-    --card-w: 240px;
-    --card-h: 120px;
-}
-
-.ob-tier--large {
+    /* one card size for every group (the Gold Partners size) */
     --card-w: 320px;
     --card-h: 150px;
+    --gap: 16px;
 }
 
 .ob-tier__logos {
@@ -252,7 +243,7 @@
     flex-wrap: wrap;
     justify-content: flex-start;
     gap: var(--gap);
-    max-width: calc(var(--per-row, 5) * (var(--card-w) + var(--gap)) - var(--gap));
+    max-width: calc(var(--per-row, 3) * (var(--card-w) + var(--gap)) - var(--gap));
 }
 
 .ob-logo {
@@ -261,7 +252,8 @@
     justify-content: center;
     width: var(--card-w);
     height: var(--card-h);
-    padding: 16px 20px;
+    padding: 22px 30px;
+    overflow: hidden;
     background: #ffffff;
     border: 1px solid #e6e6ef;
     border-radius: 12px;
@@ -282,10 +274,8 @@ a.ob-logo:hover,
     width: auto;
     height: auto;
     object-fit: contain;
-}
-
-.ob-tier--large .ob-logo {
-    padding: 22px 30px;
+    /* per-logo zoom set in Admin > Sponsors > Edit */
+    transform: scale(var(--zoom, 1));
 }
 
 @media (max-width: 767.98px) {
@@ -323,16 +313,11 @@ a.ob-logo:hover,
         justify-content: start;
     }
 
-    .ob-logo,
-    .ob-tier--medium .ob-logo,
-    .ob-tier--large .ob-logo {
+    .ob-logo {
         width: 100%;
-        height: 92px;
-        padding: 12px 14px;
-    }
-
-    .ob-tier--large .ob-logo {
-        height: 120px;
+        height: auto;
+        aspect-ratio: 320 / 150;
+        padding: 12px 16px;
     }
 }
 
