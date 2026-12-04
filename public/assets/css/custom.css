@@ -627,3 +627,85 @@ a.ob-logo:hover,
 .btn-style-one.ob-report-btn:hover {
     color: #ffffff;
 }
+
+/* ------------------------------------------------------------------
+   Programme: event cards side by side, equal height, buttons lined up
+   at the bottom; the image is never cropped.
+------------------------------------------------------------------ */
+.ob-events > [class*="col-"] {
+    display: flex;
+}
+
+.ob-event-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+.ob-event-card__img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.ob-event-card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+}
+
+.ob-event-card__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    color: #666666;
+    margin-bottom: 10px;
+}
+
+.ob-event-card__title {
+    min-width: 0;
+}
+
+.ob-event-card__title h4 {
+    font-size: 20px;
+    line-height: 1.3;
+    margin-bottom: 4px;
+    overflow-wrap: anywhere;
+}
+
+.ob-event-card__place {
+    flex: none;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+.ob-event-card__text {
+    margin-bottom: 12px;
+}
+
+/* pushes the buttons to the bottom so they line up across cards */
+.ob-event-card__buttons {
+    margin-top: auto;
+}
+
+.ob-event-card__buttons .theme-btn {
+    display: block;
+    padding-left: 16px;
+    padding-right: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 575.98px) {
+    .ob-event-card__head {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .ob-event-card__title h4 {
+        font-size: 18px;
+    }
+}

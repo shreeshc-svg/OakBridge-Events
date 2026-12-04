@@ -1,9 +1,9 @@
 @extends('adminlte::page')
 
-@section('title', 'Event reports')
+@section('title', 'Event reports & buttons')
 
 @section('content_header')
-    <h1>Event reports</h1>
+    <h1>Event reports &amp; buttons</h1>
 @stop
 
 @section('content')
@@ -13,6 +13,7 @@
         Each event can have a <strong>Report</strong> button on its card in the Programme section of the homepage.
         Upload the report as a <strong>PDF</strong> and visitors read it in a view-only viewer – the pages are shown as pictures, with no
         download, print or copy. Or give a <strong>link</strong> (used only when there is no PDF).
+        The <strong>View Schedule</strong> button on each card can be hidden or shown here too.
     </p>
 
     @foreach ($events as $event)
@@ -31,6 +32,9 @@
                 @else
                     <span class="badge badge-secondary mb-1">No Report button</span>
                 @endif
+                @unless ($event->show_schedule_button ?? true)
+                    <span class="badge badge-light ml-1 mb-1">View Schedule hidden</span>
+                @endunless
                 @if ($event->published != '1')
                     <span class="badge badge-light ml-1 mb-1" title="Unpublished events are not on the homepage">event unpublished</span>
                 @endif
@@ -83,9 +87,15 @@
                         </div>
                     @endif
 
-                    <div class="custom-control custom-switch">
-                        <input type="checkbox" class="custom-control-input" id="vis_{{ $event->id }}" name="report_visible" value="1" @checked($event->report_visible)>
-                        <label class="custom-control-label" for="vis_{{ $event->id }}">Show the Report button on the website</label>
+                    <div class="d-flex flex-wrap" style="gap: 8px 32px">
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox" class="custom-control-input" id="vis_{{ $event->id }}" name="report_visible" value="1" @checked($event->report_visible)>
+                            <label class="custom-control-label" for="vis_{{ $event->id }}">Show the Report button</label>
+                        </div>
+                        <div class="custom-control custom-switch">
+                            <input type="checkbox" class="custom-control-input" id="sched_{{ $event->id }}" name="show_schedule_button" value="1" @checked($event->show_schedule_button ?? true)>
+                            <label class="custom-control-label" for="sched_{{ $event->id }}">Show the View Schedule button</label>
+                        </div>
                     </div>
                 </div>
                 <div class="card-footer d-flex align-items-center">

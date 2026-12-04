@@ -429,7 +429,7 @@ return [
                     'active' => ['admin/schedules*'],
                 ],
                 [
-                    'text' => 'Reports',
+                    'text' => 'Reports & buttons',
                     'icon'    => 'fas fa-fw fa-file-pdf',
                     'route'  => 'event-reports.index',
                     'active' => ['admin/event-reports*'],
