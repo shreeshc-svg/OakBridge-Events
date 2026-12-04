@@ -40,6 +40,7 @@ class Service extends Model
     protected $casts = [
         'date' => 'datetime',
         'report_visible' => 'boolean',
+        'report_in_menu' => 'boolean',
         'report_updated_at' => 'datetime',
     ];
 

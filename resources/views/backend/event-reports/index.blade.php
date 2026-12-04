@@ -13,6 +13,8 @@
         Each event can have a <strong>Report</strong> button on its card in the Programme section of the homepage.
         Upload the report as a <strong>PDF</strong> and visitors read it in a view-only viewer – the pages are shown as pictures, with no
         download, print or copy. Or give a <strong>link</strong> (used only when there is no PDF).
+        Tick <strong>Show in header menu</strong> to list a report under <strong>Reports</strong> in the website's top menu
+        (newest event first). The tab can be moved or renamed in <a href="{{ route('menus.index') }}">Menus</a>; it hides itself when no report is ticked.
     </p>
 
     @foreach ($events as $event)
@@ -26,6 +28,9 @@
                 <span class="text-muted small mr-2 mb-1">{{ $event->date ? \Carbon\Carbon::parse($event->date)->format('d M Y') : '' }}</span>
                 @if ($live)
                     <span class="badge badge-success mb-1">Report button shown</span>
+                    @if ($event->report_in_menu)
+                        <span class="badge badge-info ml-1 mb-1">In header menu</span>
+                    @endif
                 @elseif ($event->report_visible)
                     <span class="badge badge-warning mb-1">Shown, but no PDF or link yet</span>
                 @else
@@ -83,9 +88,26 @@
                         </div>
                     @endif
 
-                    <div class="custom-control custom-switch">
-                        <input type="checkbox" class="custom-control-input" id="vis_{{ $event->id }}" name="report_visible" value="1" @checked($event->report_visible)>
-                        <label class="custom-control-label" for="vis_{{ $event->id }}">Show the Report button on the website</label>
+                    <div class="form-row align-items-center">
+                        <div class="col-md-5 my-1">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="vis_{{ $event->id }}" name="report_visible" value="1" @checked($event->report_visible)>
+                                <label class="custom-control-label" for="vis_{{ $event->id }}">Show the Report button on the website</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3 my-1">
+                            <div class="custom-control custom-switch">
+                                <input type="checkbox" class="custom-control-input" id="menu_{{ $event->id }}" name="report_in_menu" value="1" @checked($event->report_in_menu)>
+                                <label class="custom-control-label" for="menu_{{ $event->id }}">Show in header menu</label>
+                            </div>
+                        </div>
+                        <div class="col-md-4 my-1">
+                            <div class="input-group input-group-sm">
+                                <div class="input-group-prepend"><span class="input-group-text">Reports &rsaquo;</span></div>
+                                <input type="text" name="report_menu_label" class="form-control" maxlength="40" value="{{ $event->report_menu_label }}"
+                                    placeholder="{{ $event->date ? \Carbon\Carbon::parse($event->date)->format('Y') : 'Menu label' }}" aria-label="Menu label">
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="card-footer d-flex align-items-center">

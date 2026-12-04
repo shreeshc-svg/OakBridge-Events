@@ -27,20 +27,26 @@ class SiteMenu
                 ->orderBy('sort_order')->orderBy('id')
                 ->with(['children' => fn ($q) => $q->where('is_active', true)])
                 ->get();
-            $items = $rows->map(fn ($item) => [
-                'label' => $item->label,
-                'url' => $item->url,
-                'new_tab' => (bool) $item->new_tab,
-                // a tab with a source lists its years automatically (Admin > Years)
-                'children' => $item->source && isset(Editions::SECTIONS[$item->source])
-                    ? Editions::menuChildren($item->source)
-                    : $item->children->map(fn ($child) => [
-                        'label' => $child->label,
-                        'url' => $child->url,
-                        'new_tab' => (bool) $child->new_tab,
-                        'children' => [],
-                    ])->all(),
-            ])->all();
+            $items = $rows->map(function ($item) {
+                if ($item->source === 'reports') {
+                    return self::reportsTab($item);
+                }
+
+                return [
+                    'label' => $item->label,
+                    'url' => $item->url,
+                    'new_tab' => (bool) $item->new_tab,
+                    // a tab with a source lists its years automatically (Admin > Years)
+                    'children' => $item->source && isset(Editions::SECTIONS[$item->source])
+                        ? Editions::menuChildren($item->source)
+                        : $item->children->map(fn ($child) => [
+                            'label' => $child->label,
+                            'url' => $child->url,
+                            'new_tab' => (bool) $child->new_tab,
+                            'children' => [],
+                        ])->all(),
+                ];
+            })->filter()->values()->all();
         } catch (\Throwable $e) {
             $items = self::defaults($location);
         }
@@ -48,6 +54,33 @@ class SiteMenu
         app()->instance($cacheKey, $items);
 
         return $items;
+    }
+
+    /** The Reports tab: the reports ticked "Show in header menu", newest event first; hidden when there are none. */
+    private static function reportsTab(\App\Models\MenuItem $item): ?array
+    {
+        $children = \App\Models\Service::where('report_in_menu', true)->where('report_visible', true)
+            ->orderByDesc('date')->orderByDesc('id')->get()
+            ->map(fn ($event) => ($link = $event->reportLink()) ? [
+                'label' => $event->report_menu_label ?: ($event->date ? $event->date->format('Y') : $event->title),
+                'url' => $link,
+                'new_tab' => ! $event->hasReportFile(),
+                'children' => [],
+            ] : null)
+            ->filter()->values()->all();
+
+        if (! $children) {
+            return null;
+        }
+        $url = trim((string) $item->url);
+
+        return [
+            'label' => $item->label,
+            // the tab itself opens the newest report unless it has its own link
+            'url' => ($url === '' || $url === '#') ? $children[0]['url'] : $url,
+            'new_tab' => ($url === '' || $url === '#') ? $children[0]['new_tab'] : (bool) $item->new_tab,
+            'children' => $children,
+        ];
     }
 
     public static function href(?string $url): string

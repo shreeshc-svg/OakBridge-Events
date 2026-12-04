@@ -22,6 +22,7 @@ class Editions
         'schedule' => 'Schedule',
         'sponsors' => 'Sponsors',
         'gallery' => 'Gallery (Images / Videos)',
+        'reports' => 'Reports (picked in Events > Reports)',
     ];
 
     /**
