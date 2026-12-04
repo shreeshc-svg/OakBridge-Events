@@ -23,15 +23,16 @@
     flex-direction: column;
     justify-content: center;
     box-sizing: border-box;
-    /* leaves room for the slanted end inside the card */
-    width: calc(100% - 48px);
+    /* wide enough for a long name on one line ("Justice Dr DY Chandrachud");
+       leaves room for the slanted end inside the card */
+    width: calc(100% - 20px);
     /* fits a 2-line name and a 3-line designation */
     height: 128px;
-    padding: 12px 6px 12px 30px;
+    padding: 12px 2px 12px 16px;
 }
 
 .speaker-block-three .info-box:before {
-    right: -30px;
+    right: -2px;
     /* gentler angle so the taller banner keeps the original slant width */
     -webkit-transform: skew(-16deg);
     -moz-transform: skew(-16deg);
