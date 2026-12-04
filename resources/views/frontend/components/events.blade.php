@@ -26,7 +26,7 @@
             <div class="auto-container">
                 {{-- side by side: two per row (three when there are 3+ events), stacked on phones --}}
                 @php $eventCol = $services->count() > 2 ? 'col-lg-4 col-md-6' : 'col-lg-6 col-md-6'; @endphp
-                <div class="row justify-content-center clearfix ob-events">
+                <div class="row justify-content-center clearfix ob-events ob-events--{{ min(3, max(1, $services->count())) }}">
                     @foreach ($services as $service)
                         <div class="contact-column {{ $eventCol }} col-12 mb-4">
                             <div class="card rounded-1 overflow-hidden ob-event-card">

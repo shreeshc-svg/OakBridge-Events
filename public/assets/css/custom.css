@@ -709,3 +709,48 @@ a.ob-logo:hover,
         font-size: 18px;
     }
 }
+
+/* Line the cards up row by row: every image in a row takes the height of the
+   tallest one (shown whole), shorter images fill it, so titles and buttons
+   start at the same height in every card. Older browsers keep the layout above. */
+@supports (grid-template-rows: subgrid) {
+    @media (min-width: 768px) {
+        .ob-events {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: stretch;
+        }
+
+        .ob-events--1 {
+            grid-template-columns: minmax(0, 50%);
+            justify-content: center;
+        }
+
+        .ob-events > [class*="col-"] {
+            display: grid;
+            grid-row: span 2;
+            grid-template-rows: subgrid;
+            width: auto;
+            max-width: none;
+            flex: none;
+        }
+
+        .ob-event-card {
+            display: grid;
+            grid-row: span 2;
+            grid-template-rows: subgrid;
+            height: auto;
+        }
+
+        .ob-event-card__img {
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    @media (min-width: 992px) {
+        .ob-events--3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+}
