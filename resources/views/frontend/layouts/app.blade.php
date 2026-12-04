@@ -32,7 +32,7 @@
 
     <link href="{{ asset('public/assets/css/responsive.css') }}" rel="stylesheet">
 
-    <link href="{{ asset('public/assets/css/custom.css') }}?v=16" rel="stylesheet">
+    <link href="{{ asset('public/assets/css/custom.css') }}?v=17" rel="stylesheet">
 
     <!--Color Switcher Mockup-->
 

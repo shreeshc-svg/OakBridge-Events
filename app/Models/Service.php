@@ -40,6 +40,7 @@ class Service extends Model
     protected $casts = [
         'date' => 'datetime',
         'report_visible' => 'boolean',
+        'show_schedule_button' => 'boolean',
         'report_updated_at' => 'datetime',
     ];
 

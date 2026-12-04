@@ -24,44 +24,43 @@
             </div>
 
             <div class="auto-container">
-                <div class="row justify-content-center clearfix">
+                {{-- side by side: two per row (three when there are 3+ events), stacked on phones --}}
+                @php $eventCol = $services->count() > 2 ? 'col-lg-4 col-md-6' : 'col-lg-6 col-md-6'; @endphp
+                <div class="row justify-content-center clearfix ob-events">
                     @foreach ($services as $service)
-                        <div class="contact-column col-md-8 mb-4">
-                            <div class="card rounded-1 overflow-hidden">
-                                 <img src="{{ asset('public/uploads/images/service/' . $service->image) }}" alt="">
-                                <div class="card-body">
-                                    <div class="d-flex justify-content-between">
-                                        <div style="color:#666666">
+                        <div class="contact-column {{ $eventCol }} col-12 mb-4">
+                            <div class="card rounded-1 overflow-hidden ob-event-card">
+                                <img class="ob-event-card__img" src="{{ asset('public/uploads/images/service/' . $service->image) }}" alt="{{ $service->title }}">
+                                <div class="card-body ob-event-card__body">
+                                    <div class="ob-event-card__head">
+                                        <div class="ob-event-card__title">
                                             <h4>{{ $service->title }}</h4>
                                             <span class="icon far fa-clock"></span>
-                                            {{ \Carbon\Carbon::parse($service->date)->format('H:i D, d M Y ') }}
-                                            </span>
+                                            {{ \Carbon\Carbon::parse($service->date)->format('H:i D, d M Y') }}
                                         </div>
-                                        <span style="color:#666666"><i class="icon flaticon-map"></i> New Delhi</span>
+                                        <span class="ob-event-card__place"><i class="icon flaticon-map"></i> New Delhi</span>
                                     </div>
-                                    <p>
-                                        <i class="bi bi-star-fill text-warning"></i>
-                                        <i class="bi bi-star-fill text-warning"></i>
-                                        <i class="bi bi-star-fill text-warning"></i>
-                                        <i class="bi bi-star-fill text-warning"></i>
-                                    </p>
-                                    <p>{{ Str::limit($service->excerpt, 150) }}</p>
-                                    <p></p>
-                                    <div class="d-flex justify-content-between px-1">
+                                    @if ($service->excerpt)
+                                        <p class="ob-event-card__text">{{ Str::limit($service->excerpt, 150) }}</p>
+                                    @endif
 
-                                        <div class="btn-box w-100">
-
-                                            <a href="{{ route('service.detail', $service->slug) }}"
-                                                class="theme-btn btn-style-one w-100"><span class="btn-title">View Schedule</span></a>
-                                            @if ($reportLink = $service->reportLink())
-                                                <a href="{{ $reportLink }}" class="theme-btn btn-style-one ob-report-btn w-100 mt-2"
+                                    @php
+                                        $showSchedule = $service->show_schedule_button ?? true;
+                                        $reportLink = $service->reportLink();
+                                    @endphp
+                                    @if ($showSchedule || $reportLink)
+                                        <div class="btn-box w-100 ob-event-card__buttons">
+                                            @if ($showSchedule)
+                                                <a href="{{ route('service.detail', $service->slug) }}"
+                                                    class="theme-btn btn-style-one w-100"><span class="btn-title">View Schedule</span></a>
+                                            @endif
+                                            @if ($reportLink)
+                                                <a href="{{ $reportLink }}" class="theme-btn btn-style-one ob-report-btn w-100 {{ $showSchedule ? 'mt-2' : '' }}"
                                                     @unless ($service->hasReportFile()) target="_blank" rel="noopener" @endunless>
                                                     <span class="btn-title"><i class="far fa-file-alt mr-1"></i> {{ $service->reportLabel() }}</span></a>
                                             @endif
-
                                         </div>
-
-                                    </div>
+                                    @endif
                                 </div>
                             </div>
                         </div>

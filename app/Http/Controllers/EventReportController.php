@@ -42,6 +42,7 @@ class EventReportController extends Controller
         $service->report_label = trim((string) ($data['report_label'] ?? '')) ?: null;
         $service->report_url = $data['report_url'] ?? null;
         $service->report_visible = $request->boolean('report_visible');
+        $service->show_schedule_button = $request->boolean('show_schedule_button');
         $service->report_updated_at = now();
         $service->save();
 
