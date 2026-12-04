@@ -608,3 +608,22 @@ a.ob-logo:hover,
 @media (max-width: 767px) {
     .ob-art-banner img { height: 173px; }           /* matches the standard banner on phones */
 }
+
+/* ------------------------------------------------------------------
+   Programme cards: the outlined "Report" button under View Schedule
+------------------------------------------------------------------ */
+.btn-style-one.ob-report-btn {
+    display: block;
+    background-color: #ffffff;
+    color: #D3181F;
+    border: 1px solid #D3181F;
+    padding: 9px 30px;
+}
+
+.btn-style-one.ob-report-btn:before {
+    background-color: #D3181F;
+}
+
+.btn-style-one.ob-report-btn:hover {
+    color: #ffffff;
+}

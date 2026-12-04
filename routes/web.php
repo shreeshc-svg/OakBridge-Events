@@ -101,6 +101,9 @@ Route::group(['prefix' => 'admin', 'middleware' => ['auth']], function () {
     Route::post('seo', [SeoController::class, 'update'])->name('seo.update');
 
     Route::get('schedules', [ScheduleController::class, 'index'])->name('schedules.index');
+    Route::get('event-reports', [\App\Http\Controllers\EventReportController::class, 'index'])->name('event-reports.index');
+    Route::post('event-reports/{service}', [\App\Http\Controllers\EventReportController::class, 'update'])->name('event-reports.update');
+    Route::delete('event-reports/{service}/file', [\App\Http\Controllers\EventReportController::class, 'removeFile'])->name('event-reports.remove-file');
     Route::get('schedules/{service}', [ScheduleController::class, 'edit'])->name('schedules.edit');
     Route::post('schedules/{service}', [ScheduleController::class, 'update'])->name('schedules.update');
 
@@ -270,6 +273,10 @@ Route::get('/about', [FrontController::class, 'about'])->name('about');
 
 // Route::get('/products/{category?}', [FrontController::class, 'service'])->name('service'); // disabled: service() does not exist
 Route::get('/event/{slug}', [FrontController::class, 'serviceDetail'])->name('service.detail');
+// view-only event report (Admin > Events > Reports)
+Route::get('/event/{slug}/report', [\App\Http\Controllers\ReportViewController::class, 'show'])->name('event.report');
+Route::get('/event/{slug}/report/data', [\App\Http\Controllers\ReportViewController::class, 'data'])
+    ->middleware(['signed:relative', 'throttle:30,1'])->name('event.report.data');
 Route::get('/blog', [FrontController::class, 'blog'])->name('blog');
 
 Route::get('/post/{slug}', [FrontController::class, 'blogDetail'])->name('blog.detail');
