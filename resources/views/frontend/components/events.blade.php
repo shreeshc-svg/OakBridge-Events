@@ -53,6 +53,11 @@
 
                                             <a href="{{ route('service.detail', $service->slug) }}"
                                                 class="theme-btn btn-style-one w-100"><span class="btn-title">View Schedule</span></a>
+                                            @if ($reportLink = $service->reportLink())
+                                                <a href="{{ $reportLink }}" class="theme-btn btn-style-one ob-report-btn w-100 mt-2"
+                                                    @unless ($service->hasReportFile()) target="_blank" rel="noopener" @endunless>
+                                                    <span class="btn-title"><i class="far fa-file-alt mr-1"></i> {{ $service->reportLabel() }}</span></a>
+                                            @endif
 
                                         </div>
 

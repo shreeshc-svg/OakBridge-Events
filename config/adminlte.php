@@ -428,6 +428,12 @@ return [
                     'route'  => 'schedules.index',
                     'active' => ['admin/schedules*'],
                 ],
+                [
+                    'text' => 'Reports',
+                    'icon'    => 'fas fa-fw fa-file-pdf',
+                    'route'  => 'event-reports.index',
+                    'active' => ['admin/event-reports*'],
+                ],
 
             ],
         ],
