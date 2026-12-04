@@ -21,7 +21,6 @@ class EventReportController extends Controller
     {
         $data = $request->validate([
             'report_label' => 'nullable|string|max:40',
-            'report_menu_label' => 'nullable|string|max:40',
             'report_url' => 'nullable|url|max:500',
             'report_pdf' => 'nullable|file|mimes:pdf|max:25600',
         ], [
@@ -43,8 +42,6 @@ class EventReportController extends Controller
         $service->report_label = trim((string) ($data['report_label'] ?? '')) ?: null;
         $service->report_url = $data['report_url'] ?? null;
         $service->report_visible = $request->boolean('report_visible');
-        $service->report_in_menu = $request->boolean('report_in_menu');
-        $service->report_menu_label = trim((string) ($data['report_menu_label'] ?? '')) ?: null;
         $service->report_updated_at = now();
         $service->save();
 
